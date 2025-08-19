@@ -20,14 +20,12 @@ import static org.mockito.Mockito.*;
 import static org.mockito.Mockito.mock;
 
 class MessageServiceClientTest {
-    @Mock
-    private RestTemplate restTemplate;
-
-    @InjectMocks
-    private MessageServiceClient messageServiceClient;
-
     private final String baseUrl = "http://localhost:8081";
     private final String endpoint = "/message";
+    @Mock
+    private RestTemplate restTemplate;
+    @InjectMocks
+    private MessageServiceClient messageServiceClient;
 
     @BeforeEach
     void setUp() {

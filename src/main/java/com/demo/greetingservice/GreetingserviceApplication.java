@@ -6,8 +6,7 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 @SpringBootApplication
 public class GreetingserviceApplication {
 
-	public static void main(String[] args) {
-		SpringApplication.run(GreetingserviceApplication.class, args);
-	}
-
+  public static void main(String[] args) {
+    SpringApplication.run(GreetingserviceApplication.class, args);
+  }
 }

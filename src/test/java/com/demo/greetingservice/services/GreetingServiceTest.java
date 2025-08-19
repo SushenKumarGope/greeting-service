@@ -15,29 +15,26 @@ import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.when;
 
 class GreetingServiceTest {
-    @Mock
-    private NameServiceClient nameServiceClient;
+  @Mock private NameServiceClient nameServiceClient;
 
-    @Mock
-    private MessageServiceClient messageServiceClient;
+  @Mock private MessageServiceClient messageServiceClient;
 
-    @InjectMocks
-    private GreetingService greetingService;
+  @InjectMocks private GreetingService greetingService;
 
-    @BeforeEach
-    void setUp() {
-        MockitoAnnotations.openMocks(this);
-    }
+  @BeforeEach
+  void setUp() {
+    MockitoAnnotations.openMocks(this);
+  }
 
-    @Test
-    void testGreet() {
-        Name name = new Name("John", "Cena");
+  @Test
+  void testGreet() {
+    Name name = new Name("John", "Cena");
 
-        when(messageServiceClient.getMessage(anyString())).thenReturn("Hello");
-        when(nameServiceClient.getCompleteName(any(Name.class), anyString())).thenReturn("John Cena");
+    when(messageServiceClient.getMessage(anyString())).thenReturn("Hello");
+    when(nameServiceClient.getCompleteName(any(Name.class), anyString())).thenReturn("John Cena");
 
-        String result = greetingService.greet(name);
+    String result = greetingService.greet(name);
 
-        assertEquals("Hello John Cena", result);
-    }
+    assertEquals("Hello John Cena", result);
+  }
 }

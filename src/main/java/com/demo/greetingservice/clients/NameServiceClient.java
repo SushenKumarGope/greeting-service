@@ -13,41 +13,40 @@ import org.springframework.web.client.HttpStatusCodeException;
 import org.springframework.web.client.RestClientException;
 import org.springframework.web.client.RestTemplate;
 
-
 @Component
 public class NameServiceClient {
-    public static final Logger LOGGER = LoggerFactory.getLogger(NameServiceClient.class);
-    private final String baseUrl;
-    private final String endpoint;
-    private final RestTemplate restTemplate;
+  public static final Logger LOGGER = LoggerFactory.getLogger(NameServiceClient.class);
+  private final String baseUrl;
+  private final String endpoint;
+  private final RestTemplate restTemplate;
 
-    public NameServiceClient(
-            @Value("${nameService.base.url}") String baseUrl,
-            @Value("${nameService.message.api.endpoint}") String endpoint,
-            RestTemplate restTemplate) {
-        this.baseUrl = baseUrl;
-        this.endpoint = endpoint;
-        this.restTemplate = restTemplate;
+  public NameServiceClient(
+      @Value("${nameService.base.url}") String baseUrl,
+      @Value("${nameService.message.api.endpoint}") String endpoint,
+      RestTemplate restTemplate) {
+    this.baseUrl = baseUrl;
+    this.endpoint = endpoint;
+    this.restTemplate = restTemplate;
+  }
+
+  public String getCompleteName(Name name, String traceId) {
+    HttpHeaders headers = new HttpHeaders();
+    headers.add("X-trace-id", traceId);
+    String url = baseUrl + endpoint;
+    LOGGER.info("{} is called with traceId: {}", url, traceId);
+
+    HttpEntity<Name> httpEntity = new HttpEntity<>(name, headers);
+
+    try {
+      ResponseEntity<String> response =
+          restTemplate.exchange(url, HttpMethod.POST, httpEntity, String.class);
+      return response.getBody();
+    } catch (HttpStatusCodeException e) {
+      LOGGER.error("{} returned error: {} with traceId: {}", url, e.getStatusCode(), traceId, e);
+      throw new RuntimeException("Downstream service error", e);
+    } catch (RestClientException e) {
+      LOGGER.error("Failed to call {} with traceId: {}", url, traceId, e);
+      throw new RuntimeException("Downstream service unavailable", e);
     }
-
-    public String getCompleteName(Name name,String traceId){
-        HttpHeaders headers = new HttpHeaders();
-        headers.add("X-trace-id",traceId);
-        String  url=baseUrl+endpoint;
-        LOGGER.info("{} is called with traceId: {}",url,traceId);
-
-        HttpEntity<Name> httpEntity = new HttpEntity<>(name,headers);
-
-        try{
-            ResponseEntity<String> response = restTemplate.exchange(url, HttpMethod.POST,httpEntity,
-                    String.class);
-            return  response.getBody();
-        }catch (HttpStatusCodeException e) {
-            LOGGER.error("{} returned error: {} with traceId: {}",url, e.getStatusCode(), traceId, e);
-            throw new RuntimeException("Downstream service error", e);
-        } catch (RestClientException e) {
-            LOGGER.error("Failed to call {} with traceId: {}",url, traceId, e);
-            throw new RuntimeException("Downstream service unavailable", e);
-        }
-    }
+  }
 }

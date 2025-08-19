@@ -20,41 +20,40 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 @WebMvcTest(GreetingController.class)
 class GreetingControllerTest {
-    @Autowired
-    private MockMvc mockMvc;
+  @Autowired private MockMvc mockMvc;
 
-    @MockBean
-    private GreetingService greetingService;
+  @MockBean private GreetingService greetingService;
 
-    @Autowired
-    private ObjectMapper objectMapper;
+  @Autowired private ObjectMapper objectMapper;
 
-    @Test
-    void testHealthCheck() throws Exception {
-        mockMvc.perform(get("/v1/greeting/healthCheck"))
-                .andExpect(status().isOk())
-                .andExpect(content().string("Up"));
-    }
+  @Test
+  void testHealthCheck() throws Exception {
+    mockMvc
+        .perform(get("/v1/greeting/healthCheck"))
+        .andExpect(status().isOk())
+        .andExpect(content().string("Up"));
+  }
 
-    @Test
-    void testGreet() throws Exception {
-        Name name = new Name("John", "Cena");
-        when(greetingService.greet(any(Name.class))).thenReturn("Hello John Cena");
+  @Test
+  void testGreet() throws Exception {
+    Name name = new Name("John", "Cena");
+    when(greetingService.greet(any(Name.class))).thenReturn("Hello John Cena");
 
-        mockMvc.perform(post("/v1/greeting")
-                        .contentType(MediaType.APPLICATION_JSON)
-                        .content(objectMapper.writeValueAsString(name)))
-                .andExpect(status().isOk())
-                .andExpect(content().string("Hello John Cena"));
-    }
+    mockMvc
+        .perform(
+            post("/v1/greeting")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(objectMapper.writeValueAsString(name)))
+        .andExpect(status().isOk())
+        .andExpect(content().string("Hello John Cena"));
+  }
 
-    @Test
-    void testGreetWithInvalidRequest() throws Exception {
-        String invalidJson = "{\"name\":\"John\"}";
+  @Test
+  void testGreetWithInvalidRequest() throws Exception {
+    String invalidJson = "{\"name\":\"John\"}";
 
-        mockMvc.perform(post("/v1/greeting")
-                        .contentType(MediaType.APPLICATION_JSON)
-                        .content(invalidJson))
-                .andExpect(status().isBadRequest());
-    }
+    mockMvc
+        .perform(post("/v1/greeting").contentType(MediaType.APPLICATION_JSON).content(invalidJson))
+        .andExpect(status().isBadRequest());
+  }
 }

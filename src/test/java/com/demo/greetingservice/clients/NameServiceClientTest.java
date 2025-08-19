@@ -17,14 +17,12 @@ import static org.mockito.Mockito.*;
 
 class NameServiceClientTest {
 
-    @Mock
-    private RestTemplate restTemplate;
-
-    @InjectMocks
-    private NameServiceClient nameServiceClient;
-
     private final String baseUrl = "http://localhost:8080";
     private final String endpoint = "/name";
+    @Mock
+    private RestTemplate restTemplate;
+    @InjectMocks
+    private NameServiceClient nameServiceClient;
 
     @BeforeEach
     void setUp() {

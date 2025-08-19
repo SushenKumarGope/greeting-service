@@ -10,8 +10,8 @@ import java.util.UUID;
 @Service
 public class GreetingService {
 
-    private NameServiceClient nameServiceClient;
-    private MessageServiceClient messageServiceClient;
+    private final NameServiceClient nameServiceClient;
+    private final MessageServiceClient messageServiceClient;
 
     public GreetingService(NameServiceClient nameServiceClient, MessageServiceClient messageServiceClient){
         this.messageServiceClient=messageServiceClient;
